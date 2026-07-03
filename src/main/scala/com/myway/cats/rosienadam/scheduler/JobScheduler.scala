@@ -18,7 +18,7 @@ trait JobSchedulerState[A] {
 
   def appendComplete(job: Completed[A]): JobSchedulerState[A]
 
-  def findFirstScheduled : Option[Scheduled[A]]
+  def findFirstScheduled: Option[Scheduled[A]]
 }
 object JobScheduler {
   case class JobSchedulerMemoryState[A](
@@ -45,17 +45,16 @@ object JobScheduler {
       copy(completed = completed :+ job, running = running - job.jobId)
 
     override def findFirstScheduled: Option[Scheduled[A]] = scheduled.headOption
-  }  
+  }
   def makeScheduler[A](
-                             ref: Ref[IO, JobSchedulerState[A]],
-                             onSchedule:IO[Unit] = IO(())
-                           ): JobScheduler[A] =
+    ref: Ref[IO, JobSchedulerState[A]],
+    onSchedule: JobId => IO[Unit] = _ => IO(())
+  ): JobScheduler[A] =
     (task: IO[A]) =>
       for {
         job <- JobSyntax.create(task)
         _   <- ref.update(_.enqueue(job))
-        _     <- onSchedule
+        _   <- onSchedule(job.jobId)
       } yield job.jobId
-
 
 }
