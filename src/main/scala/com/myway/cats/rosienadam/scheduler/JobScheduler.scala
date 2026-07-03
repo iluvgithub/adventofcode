@@ -45,23 +45,17 @@ object JobScheduler {
       copy(completed = completed :+ job, running = running - job.jobId)
 
     override def findFirstScheduled: Option[Scheduled[A]] = scheduled.headOption
-  }
-
-  def makeScheduler[A](ref: Ref[IO, JobSchedulerState[A]]): JobScheduler[A] =
+  }  
+  def makeScheduler[A](
+                             ref: Ref[IO, JobSchedulerState[A]],
+                             onSchedule:IO[Unit] = IO(())
+                           ): JobScheduler[A] =
     (task: IO[A]) =>
       for {
         job <- JobSyntax.create(task)
         _   <- ref.update(_.enqueue(job))
+        _     <- onSchedule
       } yield job.jobId
 
-  def makeSchedulerSleep[A](
-    ref: Ref[IO, JobSchedulerState[A]],
-    zzz: BinaryStateMachine
-  ): JobScheduler[A] =
-    (task: IO[A]) =>
-      for {
-        jobId <- makeScheduler(ref).schedule(task)
-        _     <- zzz.wakeUp
-      } yield jobId
 
 }
