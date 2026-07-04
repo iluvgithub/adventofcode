@@ -77,11 +77,11 @@ class ReactorTest extends CatsEffectSuite {
       refOut  <- Ref[IO].of[Double](-41.0)
       machine <- BinaryStateMachine.asleep
       ref     <- Ref[IO].of(state) // Ref[IO, JobScheduler.JobSchedulerState[String]]
-      scheduler = JobScheduler.makeScheduler(ref,_=> machine.wakeUp)
+      scheduler = JobScheduler.makeScheduler(ref, _ => machine.wakeUp)
       reactor   = Reactor.fromStateRef[Double](ref)
       _ <- (
         IO.sleep(200.millis) >> scheduler.schedule(task),
-        Reactor.loop(reactor, machine, onStart, onComplete(refOut))
+        Reactor.loop(reactor, machine)(onStart, onComplete(refOut))
       ).parTupled.timeout(600.millis).handleError(_ => IO())
       _ <- IO.sleep(200.millis)
       d <- refOut.get
