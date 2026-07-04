@@ -11,6 +11,7 @@ trait Reactor[A] {
     onStart: JobId => IO[Unit],
     onComplete: (JobId, Outcome[IO, Throwable, A]) => IO[Either[String, A]]
   ): IO[Unit]
+
 }
 
 object Reactor {
@@ -44,24 +45,13 @@ object Reactor {
           .update(_.appendComplete(job))
           .flatTap(_ => onComplete(job.jobId, job.exitCase).attempt)
 
-      // stateRef.get.map(stateRef => print(s"sz=${stateRef.running.size}, ")) >>
       startNextJob.iterateUntil(_.isEmpty).void
     }
 
-  def loopStep[A](
-    reactor: Reactor[A],
-    machine: BinaryStateMachine,
-    onStart: JobId => IO[Unit],
-    onComplete: (JobId, Outcome[IO, Throwable, A]) => IO[Either[String, A]]
-  ): IO[Unit] =
-    machine.sleep >> reactor.whenAwake(onStart, onComplete)
-
-  def loop[A](
-    reactor: Reactor[A],
-    machine: BinaryStateMachine,
+  def loop[A](reactor: Reactor[A], machine: BinaryStateMachine)(
     onStart: JobId => IO[Unit],
     onComplete: (JobId, Outcome[IO, Throwable, A]) => IO[Either[String, A]]
   ): IO[Nothing] =
-    loopStep(reactor, machine, onStart, onComplete).foreverM
+    (machine.sleep >> reactor.whenAwake(onStart, onComplete)).foreverM
 
 }
