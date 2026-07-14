@@ -41,7 +41,20 @@
             <version>${cats-effect.version}</version>
             <scope>compile</scope>
         </dependency>
-
+        <!-- Source: https://mvnrepository.com/artifact/co.fs2/fs2-core -->
+        <dependency>
+            <groupId>co.fs2</groupId>
+            <artifactId>fs2-core_2.13</artifactId>
+            <version>3.13.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <!-- Source: https://mvnrepository.com/artifact/co.fs2/fs2-io -->
+        <dependency>
+            <groupId>co.fs2</groupId>
+            <artifactId>fs2-io_2.13</artifactId>
+            <version>3.13.0</version>
+            <scope>compile</scope>
+        </dependency>
         <!-- ScalaTest for testing -->
         <dependency>
             <groupId>org.scalatest</groupId>
