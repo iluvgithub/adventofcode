@@ -7,8 +7,11 @@ trait Monoid[X] {
   def add(left: X, right: X): X
 
   def power(x: X, n: Int) = MonoidSyntax
-    .toBits(n).reverse
-    .foldLeft((neutral, x))((acc, b) => (if (b) add(acc._2, acc._1) else acc._1, add(acc._2, acc._2)))
+    .toBits(n)
+    .reverse
+    .foldLeft((neutral, x))((acc, b) =>
+      (if (b) add(acc._2, acc._1) else acc._1, add(acc._2, acc._2))
+    )
     ._1
 }
 

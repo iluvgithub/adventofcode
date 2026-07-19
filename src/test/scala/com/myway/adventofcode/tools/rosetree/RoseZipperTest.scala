@@ -6,15 +6,11 @@ import org.scalatest.matchers.should.Matchers
 
 class RoseZipperTest extends AnyFunSuite with Matchers {
 
-
-  val r = RoseTree(1,
+  val r = RoseTree(
+    1,
     List(
-      RoseTree(2,
-        List(leaf(3), leaf(4))
-      ),
-      RoseTree(5,
-        List(leaf(6), leaf(7))
-      ),
+      RoseTree(2, List(leaf(3), leaf(4))),
+      RoseTree(5, List(leaf(6), leaf(7))),
       leaf(8)
     )
   )
@@ -28,7 +24,7 @@ class RoseZipperTest extends AnyFunSuite with Matchers {
       d2 <- d1.down(0)
     } yield d2
     val finalRose: Option[RoseZipper[Int]] = down2.flatMap(_.up).flatMap(_.up)
-    val optPath = down2.map(_.upRootPath)
+    val optPath                            = down2.map(_.upRootPath)
 
     // assert
     down2.map(_.focus.trace).get shouldBe "6"
@@ -37,15 +33,11 @@ class RoseZipperTest extends AnyFunSuite with Matchers {
     optPath.get shouldBe List(1, 0)
   }
 
-
   test("down twice, append up twice ") {
     // arrange
     val z = new RoseZipper(r)
     // act
-    val finalRose = z.down(1).
-      flatMap(_.down(0)).
-      map(_.append(leaf(10))).
-      map(_.upRoot)
+    val finalRose = z.down(1).flatMap(_.down(0)).map(_.append(leaf(10))).map(_.upRoot)
     // assert
     val actual = finalRose.get.focus
     actual.trace shouldBe "1(2(3,4),5(6(10),7),8)"

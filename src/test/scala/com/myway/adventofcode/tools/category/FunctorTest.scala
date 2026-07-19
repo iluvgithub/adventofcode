@@ -30,16 +30,17 @@ class FunctorTest extends AnyFunSuite with Matchers {
       def this(a: A) = this(Some(a))
     }
 
-    implicit val wrapFilterFunctor: FilterableFunctor[WrapperFilter] = new FilterableFunctor[WrapperFilter] {
-      override def withFilter[A](fa: WrapperFilter[A], p: A => Boolean): WrapperFilter[A] =
-        if (fa.o.exists(p)) fa else WrapperFilter[A](None)
+    implicit val wrapFilterFunctor: FilterableFunctor[WrapperFilter] =
+      new FilterableFunctor[WrapperFilter] {
+        override def withFilter[A](fa: WrapperFilter[A], p: A => Boolean): WrapperFilter[A] =
+          if (fa.o.exists(p)) fa else WrapperFilter[A](None)
 
-      override def map[A, B](fa: WrapperFilter[A], f: A => B): WrapperFilter[B] =
-        WrapperFilter(fa.o.map(f))
-    }
+        override def map[A, B](fa: WrapperFilter[A], f: A => B): WrapperFilter[B] =
+          WrapperFilter(fa.o.map(f))
+      }
 
-    val w = new WrapperFilter[Int](-3)
-    val f:Int=>Int = _ * 2
+    val w             = new WrapperFilter[Int](-3)
+    val f: Int => Int = _ * 2
     // act
     import FilterableObj._
     val out = for {

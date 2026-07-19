@@ -7,12 +7,12 @@ trait AstarGraph[A] {
 object AstarHeuristic {
   import scala.collection.mutable
   def find[A](
-               g: AstarGraph[A],
-               cost: A => A => Double,
-               heuristic: A => A => Double,
-               from: A,
-               to: A
-             ): List[A] = {
+    g: AstarGraph[A],
+    cost: A => A => Double,
+    heuristic: A => A => Double,
+    from: A,
+    to: A
+  ): List[A] = {
 
     val gScore   = mutable.Map[A, Double]().withDefaultValue(Double.MaxValue)
     val fScore   = mutable.Map[A, Double]().withDefaultValue(Double.MaxValue)

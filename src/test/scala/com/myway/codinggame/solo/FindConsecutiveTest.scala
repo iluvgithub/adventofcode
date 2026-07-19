@@ -5,7 +5,7 @@ import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
 // https://www.codingame.com/ide/puzzle/abcdefghijklmnopqrstuvwxyz
-class FindConsecutiveTest  extends AnyFunSuite with Matchers {
+class FindConsecutiveTest extends AnyFunSuite with Matchers {
   val in = List(
     "10",
     "qadnhwbnyw",
@@ -17,10 +17,10 @@ class FindConsecutiveTest  extends AnyFunSuite with Matchers {
     "loehnovstw",
     "jrsOcymeuv",
     "fpnocpdkrs",
-    "jlmsvwvuih")
+    "jlmsvwvuih"
+  )
 
-
-  val expected =  List(
+  val expected = List(
     "----------",
     "----------",
     "ba--------",
@@ -30,10 +30,10 @@ class FindConsecutiveTest  extends AnyFunSuite with Matchers {
     "----no-stw",
     "--------uv",
     "----------",
-    "----------")
+    "----------"
+  )
   test("read solve") {
     val out = solve(in)
-
 
     out shouldBe expected
   }
@@ -49,8 +49,8 @@ class FindConsecutiveTest  extends AnyFunSuite with Matchers {
     "pcvlpqzphl",
     "hsgvoklcxy",
     "urdjusmbmz",
-    "rchbcausnp")
-
+    "rchbcausnp"
+  )
 
   val expected0 = List(
     "----------",
@@ -62,7 +62,8 @@ class FindConsecutiveTest  extends AnyFunSuite with Matchers {
     "----------",
     "----------",
     "----------",
-    "----------")
+    "----------"
+  )
 
   test("read solve 0") {
     val out = solve(in0)

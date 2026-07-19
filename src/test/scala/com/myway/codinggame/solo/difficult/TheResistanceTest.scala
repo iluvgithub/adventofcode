@@ -19,13 +19,11 @@ class TheResistanceTest extends AnyFunSuite with Matchers {
     TheResistance.solve(l) shouldBe 2
   }
 
-
   val in = List("-.-", "6", "A", "B", "C", "HELLO", "K", "WORLD")
 
   test(" solve b") {
     TheResistance.solve(in) shouldBe 1
   }
-
 
   test("solve 3") {
     TheResistance.solve(

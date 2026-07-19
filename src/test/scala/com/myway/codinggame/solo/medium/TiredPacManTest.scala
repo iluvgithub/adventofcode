@@ -7,7 +7,7 @@ class TiredPacManTest extends AnyFunSuite with Matchers {
 
   import TiredPacMan._
 
-  test(" go" ) {
+  test(" go") {
     val in = List(
       "12 9",
       "13",
@@ -19,8 +19,9 @@ class TiredPacManTest extends AnyFunSuite with Matchers {
       "# .   )P   #",
       "# .        #",
       "# .       *#",
-      "############")
+      "############"
+    )
 
-    //solve(in) shouldBe 10L
+    // solve(in) shouldBe 10L
   }
 }

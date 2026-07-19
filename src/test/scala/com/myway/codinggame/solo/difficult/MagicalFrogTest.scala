@@ -23,7 +23,6 @@ class MagicalFrogTest extends AnyFunSuite with Matchers {
     solve(2, 2) shouldBe 2
   }
 
-
   test(" mass") {
     solve(1000000000, 20) shouldBe 503933661
   }

@@ -6,21 +6,18 @@ import org.scalatest.matchers.should.Matchers
 
 class ControlsTest extends AnyFunSuite with Matchers {
 
-
   test("control  ") {
     // arrange
     val inputs = "John Doo" :: "42" :: "3" :: Nil
-    var idx = 0
+    var idx    = 0
     val reader: () => String = () => {
       val out = inputs(idx)
       idx = idx + 1
       out
     }
-    var output: List[String] = Nil
-    val printer: String => Unit = s => {
-      output = output ++ List(s)
-    }
-    val inOutSimple: Simple = Simple(printer, reader)
+    var output: List[String]    = Nil
+    val printer: String => Unit = s => output = output ++ List(s)
+    val inOutSimple: Simple     = Simple(printer, reader)
 
     val program: Program[(String, Int)] = Program.quiz[Program](inOutSimple, inOutSimple)
     // act
@@ -43,8 +40,8 @@ class ControlsTest extends AnyFunSuite with Matchers {
       "2: Disagree",
       "3: Neutral",
       "4: Agree",
-      "5: Strongly agree")
-
+      "5: Strongly agree"
+    )
 
   }
 

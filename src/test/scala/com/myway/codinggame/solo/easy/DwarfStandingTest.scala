@@ -8,19 +8,9 @@ class DwarfStandingTest extends AnyFunSuite with Matchers {
 
   import DwarfStanding._
   test(" ") {
-    val in = List(
-      "8",
-      "1 2",
-      "1 3",
-      "3 4",
-      "2 4",
-      "2 5",
-      "10 11",
-      "10 1",
-      "10 3")
+    val in = List("8", "1 2", "1 3", "3 4", "2 4", "2 5", "10 11", "10 1", "10 3")
 
     solve(in) shouldBe 4
   }
-
 
 }

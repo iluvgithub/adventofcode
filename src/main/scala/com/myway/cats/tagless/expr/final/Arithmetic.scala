@@ -1,6 +1,5 @@
 package com.myway.cats.tagless.expr.`final`
 
-
 // algebra
 trait Arithmetic[Expr] {
   def +(l: Expr, r: Expr): Expr
@@ -37,7 +36,6 @@ object DoubleTrigonometry extends Trigonometry[Double] {
   override def sin(expr: Double): Double = Math.sin(expr)
 }
 
-
 object PrintArithmetic extends Arithmetic[String] {
   def +(l: String, r: String): String =
     s"($l + $r)"
@@ -59,7 +57,6 @@ object PrintTrigonometry extends Trigonometry[String] {
 
   override def sin(expr: String): String = s"sin($expr)"
 }
-
 
 // interpreter extension
 object BigDecimalArithmetic extends Arithmetic[BigDecimal] {

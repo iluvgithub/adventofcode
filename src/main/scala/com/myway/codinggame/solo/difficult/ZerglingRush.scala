@@ -90,7 +90,7 @@ object ZerglingRush {
     points: Set[Point]
   ): Set[Point] = {
     val newPoints =
-      points.flatMap(p => p:: p.allFour.filter(x => maze.getOrElse(x, '?') == '.'))
+      points.flatMap(p => p :: p.allFour.filter(x => maze.getOrElse(x, '?') == '.'))
     if (newPoints.size > points.size) toExit(maze, newPoints) else newPoints
   }
 }

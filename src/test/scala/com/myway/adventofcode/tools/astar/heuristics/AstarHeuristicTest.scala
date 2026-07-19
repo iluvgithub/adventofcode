@@ -7,8 +7,7 @@ class AstarHeuristicTest extends AnyFunSuite with Matchers {
 
   case class Pos(x: Int, y: Int)
 
-  class GridGraph(width: Int, height: Int)
-    extends AstarGraph[Pos] {
+  class GridGraph(width: Int, height: Int) extends AstarGraph[Pos] {
 
     override def next(node: Pos): List[Pos] =
       List(
@@ -28,9 +27,10 @@ class AstarHeuristicTest extends AnyFunSuite with Matchers {
     _ => _ => 1.0
 
   val heuristic: Pos => Pos => Double =
-    from => to =>
-      math.abs(from.x - to.x) +
-        math.abs(from.y - to.y)
+    from =>
+      to =>
+        math.abs(from.x - to.x) +
+          math.abs(from.y - to.y)
 
   test("find shortest path on a grid") {
 
@@ -63,4 +63,3 @@ class AstarHeuristicTest extends AnyFunSuite with Matchers {
     }
   }
 }
-

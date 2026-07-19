@@ -25,16 +25,15 @@ case class JobReportingState(handlers: List[JobEventHandler]) {
     copy(handlers = evtHandler :: this.handlers)
 }
 
-trait JobEventHandler{
+trait JobEventHandler {
 
   def scheduled(id: JobId): IO[Unit]
 
   def running(id: JobId): IO[Unit]
 
-  def completed[A] (id: JobId, outcome: Outcome[IO, Throwable, A]): IO[Unit]
+  def completed[A](id: JobId, outcome: Outcome[IO, Throwable, A]): IO[Unit]
 
 }
-
 
 trait Notifier {
   def notify(f: JobEventHandler => IO[Unit]): IO[Unit]

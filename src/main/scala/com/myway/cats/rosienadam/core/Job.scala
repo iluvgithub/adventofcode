@@ -10,7 +10,6 @@ trait Job[A]
 
 object JobSyntax {
 
-
   case class Scheduled[A](jobId: JobId, task: IO[A]) extends Job[A] {
     def start: IO[Running[A]] =
       for {
@@ -30,14 +29,14 @@ object JobSyntax {
   }
 
   case class Running[A](
-                         jobId: JobId,
-                         fiber: Fiber[IO, Throwable, A],
-                         exitCase: Deferred[IO, Outcome[IO, Throwable, A]]
-                       ) extends Job[A] {
+    jobId: JobId,
+    fiber: Fiber[IO, Throwable, A],
+    exitCase: Deferred[IO, Outcome[IO, Throwable, A]]
+  ) extends Job[A] {
     val await: IO[Completed[A]] =
       exitCase.get.map(Completed(jobId, _))
 
-    def cancel : IO[Unit] = fiber.cancel
+    def cancel: IO[Unit] = fiber.cancel
   }
 
   case class Completed[A](jobId: JobId, exitCase: Outcome[IO, Throwable, A]) extends Job[A]

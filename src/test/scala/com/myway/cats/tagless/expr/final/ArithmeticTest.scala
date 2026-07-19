@@ -15,7 +15,6 @@ class ArithmeticTest extends AnyFunSuite with Matchers {
       arithmetic.literal(3)
     )
 
-
   def oneMinusTwo[Expr](arithmetic: Arithmetic[Expr]): Expr =
     arithmetic - (arithmetic.literal(1.0), arithmetic.literal(2.0))
 
@@ -30,9 +29,9 @@ class ArithmeticTest extends AnyFunSuite with Matchers {
   }
 
   def sinOnePlusTwo[Expr](
-                           arithmetic: Arithmetic[Expr],
-                           trigonometry: Trigonometry[Expr]
-                         ): Expr =
+    arithmetic: Arithmetic[Expr],
+    trigonometry: Trigonometry[Expr]
+  ): Expr =
     trigonometry.sin(onePlusTwo(arithmetic))
 
   test("eval double sin") {
@@ -46,16 +45,13 @@ class ArithmeticTest extends AnyFunSuite with Matchers {
     oneDivTwo(PrintArithmetic) shouldBe "(1.0 / 2.0)"
   }
 
-
   test("print double sin") {
     sinOnePlusTwo(PrintArithmetic, PrintTrigonometry) shouldBe "sin((1.0 + 2.0))"
   }
 
-
-
   test("eval BigDecimal") {
     onePlusTwo(DoubleArithmetic) shouldBe BigDecimal(3.0)
-    onePlusTwoTimesThree(DoubleArithmetic) shouldBe BigDecimal (9.0)
+    onePlusTwoTimesThree(DoubleArithmetic) shouldBe BigDecimal(9.0)
     oneMinusTwo(DoubleArithmetic) shouldBe BigDecimal(-1.0)
     oneDivTwo(DoubleArithmetic) shouldBe BigDecimal(0.5)
   }

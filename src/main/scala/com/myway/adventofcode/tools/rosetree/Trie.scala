@@ -15,9 +15,7 @@ case class Trie[V: Monoid](zipper: ForestZipper[(Char, V)]) {
         case None => this
         case Some(old) =>
           val oldC = old._1
-          this.copy(zipper=
-            this.zipper.setValue((oldC, implicitly[Monoid[V]].add(old._2, v)))
-          )
+          this.copy(zipper = this.zipper.setValue((oldC, implicitly[Monoid[V]].add(old._2, v))))
       }
 
     case x :: xs =>
@@ -46,5 +44,5 @@ case class Trie[V: Monoid](zipper: ForestZipper[(Char, V)]) {
 
 object Trie {
 
-  def empty[V](implicit M: Monoid[V]) = new Trie[V](Forest.initZipper )
+  def empty[V](implicit M: Monoid[V]) = new Trie[V](Forest.initZipper)
 }

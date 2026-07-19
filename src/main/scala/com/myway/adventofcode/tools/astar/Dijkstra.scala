@@ -4,21 +4,19 @@ trait Graph[A] {
 }
 object Dijkstra {
 
-
   def find[A](
-               g: Graph[A],
-               cost: A => A => Double,
-               from: A,
-               to: A
-             ): List[A] = {
+    g: Graph[A],
+    cost: A => A => Double,
+    from: A,
+    to: A
+  ): List[A] = {
 
     @annotation.tailrec
     def loop(
-              frontier: Set[A],
-              distances: Map[A, Double],
-              previous: Map[A, A]
-            ): List[A] = {
-
+      frontier: Set[A],
+      distances: Map[A, Double],
+      previous: Map[A, A]
+    ): List[A] =
       if (frontier.isEmpty) {
         Nil
       } else {
@@ -31,10 +29,10 @@ object Dijkstra {
           val currentDistance = distances(current)
 
           val (newDistances, newPrevious, newFrontier) =
-            g.next(current).foldLeft(
-              (distances, previous, frontier - current)
-            ) {
-              case ((dist, prev, front), neighbor) =>
+            g.next(current)
+              .foldLeft(
+                (distances, previous, frontier - current)
+              ) { case ((dist, prev, front), neighbor) =>
                 val alt = currentDistance + cost(current)(neighbor)
 
                 if (alt < dist.getOrElse(neighbor, Double.PositiveInfinity)) {
@@ -46,12 +44,11 @@ object Dijkstra {
                 } else {
                   (dist, prev, front)
                 }
-            }
+              }
 
           loop(newFrontier, newDistances, newPrevious)
         }
       }
-    }
 
     def reconstructPath(previous: Map[A, A], target: A): List[A] = {
       @annotation.tailrec
@@ -65,10 +62,11 @@ object Dijkstra {
     }
 
     if (from == to) List(from)
-    else loop(
-      frontier = Set(from),
-      distances = Map(from -> 0.0),
-      previous = Map.empty
-    )
+    else
+      loop(
+        frontier = Set(from),
+        distances = Map(from -> 0.0),
+        previous = Map.empty
+      )
   }
 }

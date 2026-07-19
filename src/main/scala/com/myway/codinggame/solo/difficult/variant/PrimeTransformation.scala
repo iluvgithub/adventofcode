@@ -9,8 +9,7 @@ object PrimeTransformation {
     val mapping: Map[Int, Int] =
       l.tail.tail.map(_.split(" ")).map(arr => arr(0).toInt -> arr(1).toInt).toMap
 
-    primes.map(k => mapping.getOrElse(k, 0)).
-      foldLeft(1L)((acc, x) => acc * x)
+    primes.map(k => mapping.getOrElse(k, 0)).foldLeft(1L)((acc, x) => acc * x)
   }
 
   import scala.collection.mutable.ListBuffer

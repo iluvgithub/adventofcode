@@ -51,7 +51,7 @@ class Day12Test extends AnyFunSuite with Matchers {
     // act
     val out = Day12.solve1(in)
     // assert
-   // out shouldBe 2L
+    // out shouldBe 2L
   }
 
   test("year:25 day:12 case 2") {

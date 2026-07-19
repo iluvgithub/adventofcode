@@ -58,7 +58,6 @@ class ListUtilTest extends AnyFunSuite with Matchers {
       List(1, 2, 3)
     )
 
-
     ListUtil.permutations(1 :: Nil) shouldBe List(1) :: Nil
   }
 

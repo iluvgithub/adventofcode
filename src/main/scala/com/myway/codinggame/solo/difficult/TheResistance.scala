@@ -163,11 +163,11 @@ object TheResistance {
             .map(z => if (c == '.') z.left else z.right)
             .filter(_.isDefined)
             .map(_.get)
-            .map(z => {
-              val k = i-(z.depthToUp - 1)
+            .map { z =>
+              val k = i - (z.depthToUp - 1)
               val l = z.focus.value * step.score(k)
               (z, l)
-            })
+            }
         val sum                         = method.map(_._2).sum
         val remain: List[BinTreeZipper] = wordsTrie.zipper :: method.map(_._1)
 

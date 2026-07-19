@@ -37,27 +37,31 @@ object LogicGates {
       (l: Char, r: Char) => if (l == '-' || r == '-') '-' else '_'
 
     case "XOR" =>
-      (l: Char, r: Char) => if (l == '-' && r == '-') '_'
-      else if (l == '-' || r == '-') '-'
-      else '_'
+      (l: Char, r: Char) =>
+        if (l == '-' && r == '-') '_'
+        else if (l == '-' || r == '-') '-'
+        else '_'
 
-    case "NAND" => new Combine {
-      override def op(l: Char, r: Char): Char =
-        opp(choose("AND").op(l,r))
-    }
+    case "NAND" =>
+      new Combine {
+        override def op(l: Char, r: Char): Char =
+          opp(choose("AND").op(l, r))
+      }
 
-    case "NOR" => new Combine {
-      override def op(l: Char, r: Char): Char =
-        opp(choose("OR").op(l,r))
-    }
+    case "NOR" =>
+      new Combine {
+        override def op(l: Char, r: Char): Char =
+          opp(choose("OR").op(l, r))
+      }
 
-    case "NXOR" => new Combine {
-      override def op(l: Char, r: Char): Char =
-        opp(choose("XOR").op(l,r))
-    }
+    case "NXOR" =>
+      new Combine {
+        override def op(l: Char, r: Char): Char =
+          opp(choose("XOR").op(l, r))
+      }
   }
 
-  def opp(c:Char) = if(c=='-')'_'else '-'
+  def opp(c: Char) = if (c == '-') '_' else '-'
   def parseInput(s: String): (String, String) = {
     val splt = s.split(" ")
     (splt(0), splt(1))

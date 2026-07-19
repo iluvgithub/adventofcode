@@ -13,20 +13,19 @@ object AnsiCodes {
   def sgr(arg: String): String =
     csi(arg, "m")
 
-  val reset: String = sgr("0")
-  val boldOn: String = sgr("1")
+  val reset: String   = sgr("0")
+  val boldOn: String  = sgr("1")
   val boldOff: String = sgr("22")
-  val red: String = sgr("31")
-  val blue: String = sgr("34")
+  val red: String     = sgr("31")
+  val blue: String    = sgr("34")
 }
 
-
 final case class Terminal(bold: Int, color: List[String]) {
-  def boldOn: Terminal = this.copy(bold = bold + 1)
-  def boldOff: Terminal = this.copy(bold = bold - 1)
+  def boldOn: Terminal               = this.copy(bold = bold + 1)
+  def boldOff: Terminal              = this.copy(bold = bold - 1)
   def pushColor(c: String): Terminal = this.copy(color = c :: color)
 
-  def popColor: Terminal = this.copy(color = color.tail)
+  def popColor: Terminal        = this.copy(color = color.tail)
   def peekColor: Option[String] = this.color.headOption
 }
 object Terminal {
@@ -37,9 +36,7 @@ object Terminal {
 object Program {
 
   def print(output: String): Program[Unit] =
-    State[Terminal, Unit](
-      terminal => (terminal, Console.print(output))
-    )
+    State[Terminal, Unit](terminal => (terminal, Console.print(output)))
 
   def bold[A](program: Program[A]): Program[A] =
     for {
@@ -50,7 +47,7 @@ object Program {
       a <- program
       _ <- State.modify[Terminal] { terminal =>
         val newTerminal = terminal.boldOff
-        if (terminal.bold == 0 ) Console.print(AnsiCodes.boldOff)
+        if (terminal.bold == 0) Console.print(AnsiCodes.boldOff)
         newTerminal
       }
     } yield a
@@ -59,13 +56,13 @@ object Program {
     for {
       _ <- State.modify[Terminal] { terminal =>
         Console.print(code)
-        terminal.pushColor(code)}
+        terminal.pushColor(code)
+      }
       a <- program
       _ <- State.modify[Terminal] { terminal =>
         val newTerminal = terminal.popColor
         newTerminal.peekColor match {
-          case None
-          => Console.print(AnsiCodes.reset)
+          case None    => Console.print(AnsiCodes.reset)
           case Some(c) => Console.print(c)
         }
         newTerminal
@@ -82,7 +79,7 @@ object Program {
 }
 
 object Main {
-  def main(args:Array[String]): Unit = {
+  def main(args: Array[String]): Unit = {
     val program =
       for {
         _ <- Program.blue(

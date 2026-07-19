@@ -8,9 +8,7 @@ object ButtonMash {
   case class Step(id: Int, ls: Set[Int], found: Boolean) {
     def next(tgt: Int): Step = {
 
-      val newSet: Set[Int] = ls.flatMap(transform).
-        filterNot(ls).
-        filterNot( _ < tgt* 3)
+      val newSet: Set[Int] = ls.flatMap(transform).filterNot(ls).filterNot(_ < tgt * 3)
 
       Step(id + 1, newSet, newSet.contains(tgt))
     }

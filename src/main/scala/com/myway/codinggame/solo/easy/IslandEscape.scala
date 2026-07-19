@@ -64,9 +64,7 @@ object IslandEscape {
 
   def go(map: Map[Point, Char], set: Set[Point]): Set[Point] = {
     val newSet = set.flatMap(x =>
-      (x :: x.allFour.filter(p =>
-        map.contains(p) && Math.abs(map(p) - map(x)) <= 1
-      )).toSet
+      (x :: x.allFour.filter(p => map.contains(p) && Math.abs(map(p) - map(x)) <= 1)).toSet
     )
     if (newSet.size <= set.size) set else go(map, newSet)
 

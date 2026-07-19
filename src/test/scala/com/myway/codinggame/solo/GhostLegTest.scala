@@ -5,14 +5,7 @@ import org.scalatest.matchers.should.Matchers
 
 class GhostLegTest extends AnyFunSuite with Matchers {
 
-  val in = List(
-    "A  B  C",
-    "|  |  |",
-    "|--|  |",
-    "|  |--|",
-    "|  |--|",
-    "|  |  |",
-    "1  2  3")
+  val in = List("A  B  C", "|  |  |", "|--|  |", "|  |--|", "|  |--|", "|  |  |", "1  2  3")
 
   test("read solve") {
     GhostLeg.solve(in) shouldBe List("A2", "B1", "C3")
@@ -31,7 +24,8 @@ class GhostLegTest extends AnyFunSuite with Matchers {
     "|--|  |  |  |--|",
     "|  |--|  |  |  |",
     "|  |  |--|  |  |",
-    "0  1  2  3  4  5")
+    "0  1  2  3  4  5"
+  )
   test("read solve12") {
     GhostLeg.solve(in2).head shouldBe "F3"
   }

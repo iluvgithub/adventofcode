@@ -4,7 +4,7 @@ import com.myway.codinggame.solo.difficult.TanNetwork
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
-class DijkstraTest  extends AnyFunSuite with Matchers {
+class DijkstraTest extends AnyFunSuite with Matchers {
 
   import Dijkstra._
 

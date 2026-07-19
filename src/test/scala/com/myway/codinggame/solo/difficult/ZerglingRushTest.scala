@@ -57,9 +57,7 @@ class ZerglingRushTest extends AnyFunSuite with Matchers {
     )
 
     out.size shouldBe expected.size
-    List.range(0,expected.size).foreach(
-      i => s"$i ${out(i)}" shouldBe s"$i ${expected(i)}"
-    )
+    List.range(0, expected.size).foreach(i => s"$i ${out(i)}" shouldBe s"$i ${expected(i)}")
     out shouldBe expected
 
   }

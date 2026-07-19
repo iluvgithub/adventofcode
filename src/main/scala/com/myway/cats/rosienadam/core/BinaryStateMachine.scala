@@ -43,9 +43,10 @@ object BinaryStateMachineMain extends IOApp {
   override def run(args: List[String]): IO[ExitCode] = for {
     machine <- BinaryStateMachine.asleep
     refOut  <- Ref[IO].of[Long](-41L)
-    _       <- (machine.sleep *> refOut.set(42L), IO.sleep(200.millis) >> machine.wakeUp).parTupled.timeout(2.seconds)
+    _ <- (machine.sleep *> refOut.set(42L), IO.sleep(200.millis) >> machine.wakeUp).parTupled
+      .timeout(2.seconds)
     _ <- IO.sleep(200.millis)
-    l       <- refOut.get
-    _       <- IO(println(s"out=$l"))
+    l <- refOut.get
+    _ <- IO(println(s"out=$l"))
   } yield ExitCode.Success
 }

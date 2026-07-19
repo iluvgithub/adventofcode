@@ -39,7 +39,7 @@ class JobTest extends CatsEffectSuite {
     val ioCompleted: IO[String] = for {
       running   <- sched.start
       completed <- running.await
-      out       <- completed.exitCase.fold(IO( "cancelled"), e => IO(e.getMessage),  _.map(_=>"success"))
+      out <- completed.exitCase.fold(IO("cancelled"), e => IO(e.getMessage), _.map(_ => "success"))
     } yield out
     // act
     for {
@@ -60,7 +60,7 @@ class JobTest extends CatsEffectSuite {
 
     val ioCompleted: IO[Int] = for {
       running   <- sched.start
-      _ <- IO.sleep(50.millis) >> running.cancel
+      _         <- IO.sleep(50.millis) >> running.cancel
       completed <- running.await
       out       <- completed.exitCase.fold(IO(-1), _ => IO(-2), identity)
     } yield out
@@ -76,6 +76,5 @@ class JobTest extends CatsEffectSuite {
     } yield ()
 
   }
-
 
 }

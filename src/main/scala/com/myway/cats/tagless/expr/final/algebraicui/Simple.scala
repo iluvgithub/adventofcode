@@ -1,6 +1,6 @@
 package com.myway.cats.tagless.expr.`final`.algebraicui
 
-import com.myway.cats.tagless.expr.`final`.algebraicui.Controls.{Validation, succeed}
+import com.myway.cats.tagless.expr.`final`.algebraicui.Controls.{succeed, Validation}
 import com.myway.cats.tagless.expr.`final`.algebraicui.SimpleType.Program
 
 import scala.io.StdIn
@@ -11,11 +11,11 @@ object SimpleMain {
   def main(arr: Array[String]): Unit = {
     type Program[A] = () => A
 
-    val inOutSimple: Simple = Simple(println, StdIn.readLine)
-    implicit val C : Controls[Program] =inOutSimple
-    implicit val L : Layout[Program] = inOutSimple
+    val inOutSimple: Simple             = Simple(println, StdIn.readLine)
+    implicit val C: Controls[Program]   = inOutSimple
+    implicit val L: Layout[Program]     = inOutSimple
     val quizOut: Program[(String, Int)] = Program.quiz[Program]
-    val (name, rating) = quizOut()
+    val (name, rating)                  = quizOut()
 
     println(s"QUIZ result $name, $rating")
   }
@@ -26,16 +26,17 @@ object SimpleType {
 
 }
 
-case class Simple(printer: String => Unit, reader: () => String) extends Controls[Program] with Layout[Program] {
-
+case class Simple(printer: String => Unit, reader: () => String)
+    extends Controls[Program]
+    with Layout[Program] {
 
   def and[A, B](first: Program[A], second: Program[B]): Program[(A, B)] = () => (first(), second())
 
   def textInput(
-                 label: String,
-                 placeholder: String,
-                 validation: Validation[String] = succeed
-               ): Program[String] =
+    label: String,
+    placeholder: String,
+    validation: Validation[String] = succeed
+  ): Program[String] =
     () => {
       def loop(): String = {
         printer(s"$label (e.g. $placeholder):")
@@ -64,19 +65,16 @@ case class Simple(printer: String => Unit, reader: () => String) extends Control
             printer("Please enter a valid number.")
             loop()
           },
-          idx => {
+          idx =>
             if (idx.toInt >= 1 && idx.toInt <= options.size)
               options(idx.toInt - 1)._2
             else {
               printer("Please enter a valid number.")
               loop()
             }
-          }
         )
       }
 
       loop()
     }
 }
-
-

@@ -27,7 +27,6 @@ class LogicGatesTest extends AnyFunSuite with Matchers {
 
     actual shouldBe expected
 
-
   }
 
 }

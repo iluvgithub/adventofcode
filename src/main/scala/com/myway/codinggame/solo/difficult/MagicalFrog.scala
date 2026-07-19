@@ -19,10 +19,9 @@ object MagicalFrog {
     def add(left: X, right: X): X
 
     def power(x: X, n: Int): X =
-      toBits(n)
-        .reverse
+      toBits(n).reverse
         .foldLeft((neutral, x))((acc, b) =>
-          (if (b) add(acc._2, acc._1)  else acc._1, add(acc._2, acc._2))
+          (if (b) add(acc._2, acc._1) else acc._1, add(acc._2, acc._2))
         )
         ._1
   }
@@ -34,8 +33,8 @@ object MagicalFrog {
 
       SquareMatrix(
         Vector.tabulate(n, n) { (i, j) =>
-          v(i).zip(cols(j)).foldLeft(BigInt(0)) {
-            case (acc, (a, b)) => acc + a * b
+          v(i).zip(cols(j)).foldLeft(BigInt(0)) { case (acc, (a, b)) =>
+            acc + a * b
           } % K
         }
       )
@@ -58,9 +57,10 @@ object MagicalFrog {
   def squareMonoid(n: Int): Monoid[SquareMatrix] = new Monoid[SquareMatrix] {
 
     override def neutral: SquareMatrix = SquareMatrix(
-      List.range(0, n).map(
-        i => List.range(0, n).map(j => if (i == j) BigInt(1) else BigInt(0)).toVector
-      ).toVector
+      List
+        .range(0, n)
+        .map(i => List.range(0, n).map(j => if (i == j) BigInt(1) else BigInt(0)).toVector)
+        .toVector
     )
 
     override def add(left: SquareMatrix, right: SquareMatrix): SquareMatrix = left.mult(right)
@@ -82,7 +82,6 @@ object MagicalFrog {
           llist.map(_.toVector).toVector
         )
         val u0: List[BigInt] = List.range(0, k).map(kk => map0(kk + 1))
-
 
         val exp = squareMonoid(k)
           .power(matrix, n.toInt - 1)

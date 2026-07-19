@@ -44,14 +44,12 @@ class ParserSyntaxTest extends AnyFunSuite with Matchers {
 
   }
 
-
   test("string") {
     string("abc").parse("abcdef") shouldBe Some("abc")
     string("abc").run("abcdef") shouldBe Some(("abc", "def"))
     string0("abc").parse("abcdef") shouldBe Some(())
     string0("abc").run("abcdef") shouldBe Some(((), "def"))
   }
-
 
   test("number") {
     number.parse("123") shouldBe Some(123L)
@@ -73,7 +71,7 @@ class ParserSyntaxTest extends AnyFunSuite with Matchers {
   }
 
   test("lowers") {
-      lowers.parse("abcDEFg") shouldBe Some("abc")
+    lowers.parse("abcDEFg") shouldBe Some("abc")
   }
 
 }

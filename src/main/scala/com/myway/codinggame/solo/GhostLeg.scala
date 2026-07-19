@@ -2,9 +2,7 @@ package com.myway.codinggame.solo
 
 object GhostLeg {
 
-  case class Puzzle(cols: List[String],
-                    listMaps: List[Map[Int, Boolean]],
-                    bottom:List[String]) {
+  case class Puzzle(cols: List[String], listMaps: List[Map[Int, Boolean]], bottom: List[String]) {
     def solve: List[String] = cols.zipWithIndex.map { case (str, j0) =>
       val outcome = List.range(0, listMaps.size).map(listMaps(_)).foldLeft[Int](j0) { (j, map) =>
         if (map.getOrElse(j - 1, false)) j - 1
@@ -30,10 +28,9 @@ object GhostLeg {
     }
 
     val bottom = l.last.split(" ").toList.filter(_.nonEmpty)
-    Puzzle(cols, listMaps,bottom)
+    Puzzle(cols, listMaps, bottom)
   }
 
-  def solve(input: List[String]): List[String] = {
+  def solve(input: List[String]): List[String] =
     parse(input).solve
-  }
 }

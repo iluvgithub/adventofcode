@@ -45,12 +45,10 @@ object KnightBefore {
   }
 
   def purge(dico: List[Char]): Map[Point, Char] => Map[Point, Char] = map =>
-    map.keySet.toList.foldLeft(Map[Point, Char]())(
-      (acc, k) => {
-        val v = if(dico.contains(map(k).toLower)) map(k) else '.'
-        acc + (k -> v)
-      }
-    )
+    map.keySet.toList.foldLeft(Map[Point, Char]()) { (acc, k) =>
+      val v = if (dico.contains(map(k).toLower)) map(k) else '.'
+      acc + (k -> v)
+    }
   def solve(l: List[String]): List[String] = {
     val dico                     = l.head.toList.map(_.toLower)
     val before: Map[Point, Char] = purge(dico)(Point.parse(l.tail.take(8)))

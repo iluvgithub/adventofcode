@@ -51,9 +51,8 @@ object Forest {
 
   def initZipper[A]: ForestZipper[A] = ForestZipper(empty, Nil)
 
-
-  def insertInto(f:Forest[Char], s:String):Forest[Char] =
-    insert(new ForestZipper[Char](f,Nil), s.toList)
+  def insertInto(f: Forest[Char], s: String): Forest[Char] =
+    insert(new ForestZipper[Char](f, Nil), s.toList)
 
   @tailrec
   def insert(f0: ForestZipper[Char], chrs: List[Char]): Forest[Char] = chrs match {

@@ -9,10 +9,7 @@ class RectMaxTest extends AnyFunSuite with Matchers {
   import RectMax._
 
   test(" ") {
-    val in = List(
-      "2 2",
-      "5 -9",
-      "6 9")
+    val in = List("2 2", "5 -9", "6 9")
     solve(in) shouldBe 15
   }
 }

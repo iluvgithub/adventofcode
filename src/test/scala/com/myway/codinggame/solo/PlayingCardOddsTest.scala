@@ -14,15 +14,14 @@ class PlayingCardOddsTest extends AnyFunSuite with Matchers {
   test("full") {
     val removed = List("CH", "23456789", "TDS")
     val sought  = List("ADS", "JQK")
-    solve( removed, sought) shouldBe "100%"
+    solve(removed, sought) shouldBe "100%"
   }
 
   test("mixture") {
     val removed = List("234C", "567H", "89TCH", "JQKD", "25JS", "369D", "A")
-    val sought  = List( "JQKAS", "2469H", "4TCD")
-    solve( removed, sought) shouldBe "22%"
+    val sought  = List("JQKAS", "2469H", "4TCD")
+    solve(removed, sought) shouldBe "22%"
   }
-
 
   test(" odds") {
     extractRanks("") shouldBe List()

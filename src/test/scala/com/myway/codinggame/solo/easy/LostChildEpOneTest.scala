@@ -7,22 +7,22 @@ import org.scalatest.matchers.should.Matchers
 class LostChildEpOneTest extends AnyFunSuite with Matchers {
 
   import LostChildEpOne._
-  test ( " " ) {
+  test(" ") {
 
     val in = List(
-    "..........",
-    "M....C....",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........")
+      "..........",
+      "M....C....",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      ".........."
+    )
 
     solve(in) shouldBe "50km"
   }
-
 
 }

@@ -15,7 +15,10 @@ case class BinTree[A](left: Option[BinTree[A]], a: A, right: Option[BinTree[A]])
         case Wrap(nd) :: rest =>
           val (wraps, stub) =
             if (nd.left.isDefined && nd.right.isDefined)
-              (Wrap(nd.left.get) :: Wrap(nd.right.get) :: Nil, BranchStub(nd.a, hasLeft = true, hasRight = true))
+              (
+                Wrap(nd.left.get) :: Wrap(nd.right.get) :: Nil,
+                BranchStub(nd.a, hasLeft = true, hasRight = true)
+              )
             else if (nd.left.isDefined)
               (Wrap(nd.left.get) :: Nil, BranchStub(nd.a, hasLeft = true, hasRight = false))
             else if (nd.right.isDefined)

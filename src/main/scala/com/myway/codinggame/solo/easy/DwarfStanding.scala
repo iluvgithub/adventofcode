@@ -26,7 +26,7 @@ object DwarfStanding {
         val candidateKey = keys.find(k => mp0(k)._1.forall(hasSolution(mp0))).get
         val v            = mp0(candidateKey)._1
         val vMax         = v.map(k => mp0(k)._2).max
-        val mp1          = mp0 - candidateKey + (candidateKey -> (Nil, vMax+1))
+        val mp1          = mp0 - candidateKey + (candidateKey -> (Nil, vMax + 1))
 
         go(mp1)
     }

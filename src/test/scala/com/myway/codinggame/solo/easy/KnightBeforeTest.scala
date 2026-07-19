@@ -51,33 +51,32 @@ class KnightBeforeTest extends AnyFunSuite with Matchers {
       "....p...",
       "........",
       "pppp.ppp",
-      "r.bqkbnr")
-
+      "r.bqkbnr"
+    )
 
     solve(in) shouldBe List("c3xd5", "Knight")
   }
 
-  test(" bug") {val in = List(
-    "TCFDRP",
-
-    "T1FDRoCT",
-    "PPP.x.PP",
-    "oxCoxP.x",
-    "esFxPx.1",
-    "xp*Pp.xo",
-    "oxcxop .",
-    "poppx.pp",
-    "txfdrfct",
-
-    "T1FDRoCT",
-    "PPP.x.PP",
-    "ox*oxP.x",
-    "esFxPx.1",
-    "xC*Pp.xo",
-    "oxcxop u",
-    "poppx.pp",
-    "txfdrfct")
-
+  test(" bug") {
+    val in = List(
+      "TCFDRP",
+      "T1FDRoCT",
+      "PPP.x.PP",
+      "oxCoxP.x",
+      "esFxPx.1",
+      "xp*Pp.xo",
+      "oxcxop .",
+      "poppx.pp",
+      "txfdrfct",
+      "T1FDRoCT",
+      "PPP.x.PP",
+      "ox*oxP.x",
+      "esFxPx.1",
+      "xC*Pp.xo",
+      "oxcxop u",
+      "poppx.pp",
+      "txfdrfct"
+    )
 
     solve(in) shouldBe List("c6xb4", "Knight")
   }
