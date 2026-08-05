@@ -12,7 +12,7 @@ sealed trait Free[F[_], A] {
       fm.a match {
         case d0: Done[F, _] => fm.k(d0.a).resume
         case m0: More[F, _] => Left(F.map(m0.k)(_ flatMap fm.k))
-        case fm0: FlatMap[F, _, A] => fm0.a.
+        case fm0: FlatMap[F, _, _] => fm0.a.
           flatMap(x => fm0.k(x).flatMap(fm.k)).
           resume
 
