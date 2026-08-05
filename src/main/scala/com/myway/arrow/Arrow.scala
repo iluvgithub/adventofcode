@@ -19,20 +19,21 @@ object Arrow {
   val functionArrow: Arrow[Function] = new Arrow[Function1] {
     override def lift[A, B](f: A => B): A => B = f
 
-    override def first[A, B, C](fa: A => B): ((A, C)) => (B, C) = {
-      case (a, c) => (fa(a), c)
+    override def first[A, B, C](fa: A => B): ((A, C)) => (B, C) = { case (a, c) =>
+      (fa(a), c)
     }
 
-    override def second[A, B, C](fa: A => B): ((C, A)) => (C, B) = {
-      case (c, a) => (c, fa(a))
+    override def second[A, B, C](fa: A => B): ((C, A)) => (C, B) = { case (c, a) =>
+      (c, fa(a))
     }
 
-    override def split[A, B, C, D](f: A => B, g: C => D): ((A, C)) => (B, D) =
-      {case (a,c)=>(f(a),g(c))}
+    override def split[A, B, C, D](f: A => B, g: C => D): ((A, C)) => (B, D) = { case (a, c) =>
+      (f(a), g(c))
+    }
 
-    override def merge[A, B, C](f: A => B, g: A => C): A => (B, C) = a=>(f(a),g(a))
+    override def merge[A, B, C](f: A => B, g: A => C): A => (B, C) = a => (f(a), g(a))
 
-    override def id[A]: A => A = a=>a
+    override def id[A]: A => A = a => a
 
     override def compose[A, B, C](f: B => C, g: A => B): A => C = g andThen f
   }

@@ -1,6 +1,12 @@
 package com.myway.adventofcode.tools.free
 
-import com.myway.adventofcode.tools.free.StateSyntax.{FreeState, evalS, getState, pureState, setState}
+import com.myway.adventofcode.tools.free.StateSyntax.{
+  evalS,
+  getState,
+  pureState,
+  setState,
+  FreeState
+}
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
@@ -10,7 +16,7 @@ class StateSyntaxTest extends AnyFunSuite with Matchers {
     // arrange
     val n = 50000
     val lst: List[(Int, Unit)] =
-    StateSyntax.zipIndex(List.range(0,n)  .map(_=>()))
+      StateSyntax.zipIndex(List.range(0, n).map(_ => ()))
     // act
     val out = lst.map(_._1).sum
     // assert
