@@ -12,7 +12,7 @@ object StateSyntax {
 
   implicit def statefFun[S]: Functor[({ type l[x] = StateF[S, x] })#l] =
     new Functor[({ type l[x] = StateF[S, x] })#l] {
-      def map[A, B](m: StateF[S, A])(f: A => B) =
+      def map[A, B](m: StateF[S, A])(f: A => B): StateF[S, B] =
         m match {
           case Get(g)    => Get((s: S) => f(g(s)))
           case Put(s, a) => Put(s, f(a))
