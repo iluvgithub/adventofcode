@@ -1,5 +1,7 @@
 package com.myway.adventofcode.tools.free
 
+import cats.arrow.FunctionK
+
 import scala.annotation.tailrec
 
 // Free<X> = X + F<Free<X>>
@@ -19,6 +21,12 @@ sealed trait Free[F[_], A] {
   def flatMap[B](g: A => Free[F, B]): Free[F, B] = FlatMap(this, g)
 
   def map[B](f: A => B): Free[F, B] = flatMap(f.andThen(Done[F, B]))
+
+  def foldMap[M[_]](nt: FunctionK[F, M])(implicit M: Monad[M]): M[A] = this match {
+    case Done(a)         => implicitly[Monad[M]].unit(a)
+    case More(fa)        => ??? // nt(fa)
+    case FlatMap(sub, k) => implicitly[Monad[M]].flatMap(sub.foldMap(nt))(a => k(a).foldMap(nt))
+  }
 
 }
 
@@ -62,4 +70,5 @@ object Free {
   type Tree[A] = Free[List, A]
 
   type FreeList[A] = Free[({ type λ[+α] = (A, α) })#λ, Unit]
+
 }

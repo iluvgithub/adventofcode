@@ -5,8 +5,8 @@ import java.io.File
 object AdventGenerator {
 
   def main(args: Array[String]): Unit = {
-    val nbDays = 25
-    val YEAR   = 25
+    val nbDays = 12
+    val YEAR   = 26
     List.range(0, nbDays).map(_ + 1).foreach { day =>
       val fromPattern = s"adventofcode/pattern/DayDAY.scala"
       val data        = replace(day, YEAR)(FileUtil.readFile(fromPattern))
