@@ -9,6 +9,8 @@ case class Point(x: Int, y: Int) {
     Point(x, y + 1),
     Point(x, y - 1)
   )
+
+  def add(that: Point) = Point(x + that.x, y + that.y)
 }
 
 object Point {
@@ -27,7 +29,7 @@ object Point {
   }
 
   def parse(grid: List[String]): Map[Point, Char] = (for {
-    (row, y)  <- grid.zipWithIndex
+    (row, y) <- grid.zipWithIndex
     (char, x) <- row.zipWithIndex
   } yield Point(x, y) -> char).toMap
 

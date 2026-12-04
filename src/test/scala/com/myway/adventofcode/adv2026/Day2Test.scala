@@ -22,12 +22,12 @@ class Day2Test extends AnyFunSuite with Matchers {
   test("year:26 day:2 case 2") {
     // arrange
     // act
-    val out = Day2.solve2( "rybryb")
+    val out = Day2.solve2("rybryb")
     // assert
     out shouldBe "32"
-    Day2.solve2( "vrvbvg") shouldBe "33"
-    Day2.solve2( "groovyyoyo") shouldBe "55"
-    Day2.solve2( "roygbvroygbvroygbv") shouldBe "103"
+    Day2.solve2("vrvbvg") shouldBe "33"
+    Day2.solve2("groovyyoyo") shouldBe "55"
+    Day2.solve2("roygbvroygbvroygbv") shouldBe "103"
   }
 
 }
