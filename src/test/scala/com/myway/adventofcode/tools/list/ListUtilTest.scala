@@ -77,14 +77,14 @@ class ListUtilTest extends AnyFunSuite with Matchers {
 
   test("maximum segment sum") {
     // arrange
-    val diff  = List(-1, 2, -2, -1, 4)
+    val diff = List(-1, 2, -2, -1, 4)
     val diff1 = List(-1, 2, -2, -1, 4, -1, 3)
-    val l     = List(-2, 1, -3, 4, -1, 2, 1, -5, 4)
+    val l = List(-2, 1, -3, 4, -1, 2, 1, -5, 4)
 
     // act
-    val out  = ListUtil.maxSegSum(diff)
+    val out = ListUtil.maxSegSum(diff)
     val out1 = ListUtil.maxSegSum(diff1)
-    val o    = ListUtil.maxSegSum(l)
+    val o = ListUtil.maxSegSum(l)
     // assert
     out shouldBe List(4)
     out.sum shouldBe 4
@@ -93,6 +93,26 @@ class ListUtilTest extends AnyFunSuite with Matchers {
 
     o shouldBe List(4, -1, 2, 1)
     o.sum shouldBe 6
+  }
+
+  test("sub seq") {
+    // arrange
+    val in = List(1, 2, 3, 4)
+    // act
+    val out = ListUtil.subseq(in)
+    // assert
+    out shouldBe  List(List(), List(1), List(2), List(1, 2), List(3), List(1, 3), List(2, 3), List(1, 2, 3), List(4), List(1, 4), List(2, 4), List(1, 2, 4), List(3, 4), List(1, 3, 4), List(2, 3, 4), List(1, 2, 3, 4))
+
+
+    out.sortBy(_.size) shouldBe List(
+      List(),
+      List(1), List(2), List(3), List(4),
+      List(1, 2), List(1, 3), List(2, 3), List(1, 4), List(2, 4), List(3, 4),
+      List(1, 2, 3), List(1, 2, 4), List(1, 3, 4), List(2, 3, 4),
+      List(1, 2, 3, 4)
+    )
+
+
   }
 
 }
