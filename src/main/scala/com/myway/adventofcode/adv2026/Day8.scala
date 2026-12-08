@@ -28,7 +28,7 @@ object Day8 {
 
   case class Problem(word: String, start: Int, len: Int)
   def parse(in: List[String]): Problem = {
-    val w = in(0).replace("Seed: ", "")
+    val w = in.head.replace("Seed: ", "")
     val a = in(1).replace("Password start: ", "")
     val b = in(2).replace("Password length: ", "")
     Problem(w, a.toInt, b.toInt)
