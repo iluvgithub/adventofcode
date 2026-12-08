@@ -2,7 +2,7 @@ package com.myway.adventofcode.adv2026
 
 import com.myway.adventofcode.tools.file.FileUtil
 import com.myway.adventofcode.tools.list.ListUtil
-import com.myway.adventofcode.tools.parser.ParserErrorMonad.{ParserError, digit}
+import com.myway.adventofcode.tools.parser.ParserErrorMonad.{digit, ParserError}
 
 import scala.annotation.tailrec
 
@@ -16,18 +16,19 @@ object Day5 {
 
   def solve1(data: List[String]): String = solveOne(data.head).toString
 
-
   def solveOne(data: String): Long = {
     val ops: List[Op] = Day5.parse(data)
     val subs: List[List[Op]] = ListUtil
       .subseq(ops)
       .filter(_.size <= 3)
-      .flatMap(l => l.length match {
-        case 0 => Nil
-        case 1 => (l.head :: l.head :: l.head :: Nil) :: Nil
-        case 2 => List(l.head :: l, (l.last :: l.last :: l.head :: Nil))
-        case 3 => l :: Nil
-      })
+      .flatMap(l =>
+        l.length match {
+          case 0 => Nil
+          case 1 => (l.head :: l.head :: l.head :: Nil) :: Nil
+          case 2 => List(l.head :: l, l.last :: l.last :: l.head :: Nil)
+          case 3 => l :: Nil
+        }
+      )
     subs
       .flatMap(ListUtil.permutations)
       .map(compute)
@@ -35,12 +36,17 @@ object Day5 {
       .sum
   }
 
-  def compute(ops: List[Op]): Long = ops.foldLeft(0L)(
-    (acc, op) => op.consume(acc)
-  )
+  def compute(ops: List[Op]): Long = ops.foldLeft(0L)((acc, op) => op.consume(acc))
 
-
-  import com.myway.adventofcode.tools.parser.ParserErrorMonad.{MON, ParserErrorWrapper, char, many, orElse, string0, token}
+  import com.myway.adventofcode.tools.parser.ParserErrorMonad.{
+    char,
+    many,
+    orElse,
+    string0,
+    token,
+    MON,
+    ParserErrorWrapper
+  }
 
   def parse(s: String): List[Op] = parser.parseSure(s)
 
@@ -52,8 +58,9 @@ object Day5 {
     _ <- char(']')
   } yield o
 
-  def parserop0: ParserError[Op] = List(octParse, backParse, replParse, divParse,
-    multParse, parserPressed).reduce[ParserError[Op]]((u, v) => orElse(u, v))
+  def parserop0: ParserError[Op] =
+    List(octParse, backParse, replParse, divParse, multParse, parserPressed)
+      .reduce[ParserError[Op]]((u, v) => orElse(u, v))
 
   trait Op {
     def consume(l: Long): Long
@@ -132,21 +139,19 @@ object Day5 {
 
   private def solveTwo(s: String): Long = {
     val ops: List[Op] = Day5.parse(s)
-    val ls = loop(ops, Set(0))
+    val ls            = loop(ops, Set(0))
     ls.sum
   }
-
 
   @tailrec
   def loop(ops: List[Op], set: Set[Long]): Set[Long] = {
     val newSet = for {
-      k <- set
-      op : Op <- ops.toSet
+      k      <- set
+      op: Op <- ops.toSet
       out = op.consume(k)
-      if(out<=9999)
+      if out <= 9999
     } yield out
     if (newSet.size <= set.size) set else loop(ops, newSet)
   }
-
 
 }

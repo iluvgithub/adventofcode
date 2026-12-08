@@ -13,21 +13,21 @@ object Day3 {
 
   def solve1(data: List[String]): String = {
     val map: Map[Point, Char] = Point.parse(data)
-    val MX = map.keySet.map(_.x).max + 1
-    val MY = map.keySet.map(_.y).max + 1
-    val EDGE = Math.min(MX, MY)
+    val MX                    = map.keySet.map(_.x).max + 1
+    val MY                    = map.keySet.map(_.y).max + 1
+    val EDGE                  = Math.min(MX, MY)
     val count = for {
       x <- List.range(0, MX)
       y <- List.range(0, MY)
       p1 = Point(x, y)
-      if (map.getOrElse(p1, ' ').equals('#'))
+      if map.getOrElse(p1, ' ').equals('#')
       e <- List.range(1, EDGE - Math.max(x, y))
       p2 = Point(x + e, y)
-      if (map.getOrElse(p2, ' ').equals('#'))
+      if map.getOrElse(p2, ' ').equals('#')
       p3 = Point(x, y + e)
-      if (map.getOrElse(p3, ' ').equals('#'))
+      if map.getOrElse(p3, ' ').equals('#')
       p4 = Point(x + e, y + e)
-      if (map.getOrElse(p4, ' ').equals('#'))
+      if map.getOrElse(p4, ' ').equals('#')
     } yield 1
 
     "" + count.sum
@@ -35,14 +35,14 @@ object Day3 {
 
   def solve2(data: List[String]): String = {
     val map: Map[Point, Char] = Point.parse(data)
-    val MX = map.keySet.map(_.x).max + 1
-    val MY = map.keySet.map(_.y).max + 1
-    val EDGE = Math.min(MX, MY)
+    val MX                    = map.keySet.map(_.x).max + 1
+    val MY                    = map.keySet.map(_.y).max + 1
+    val EDGE                  = Math.min(MX, MY)
     val count = for {
       x <- List.range(0, MX)
       y <- List.range(0, MY)
       p1 = Point(x, y)
-      c = map.getOrElse(p1, ' ')
+      c  = map.getOrElse(p1, ' ')
       if c.equals('#')
       e <- List.range(1, EDGE + 1)
       v <- possibleVectors(e)
@@ -63,7 +63,9 @@ object Day3 {
     val v4 = Point(-v.x, -v.y)
     val p4 = p3.add(v4)
 
-    map.getOrElse(p2, ' ').equals('#') && map.getOrElse(p3, ' ').equals('#') && map.getOrElse(p4, ' ').equals('#')
+    map.getOrElse(p2, ' ').equals('#') && map.getOrElse(p3, ' ').equals('#') && map
+      .getOrElse(p4, ' ')
+      .equals('#')
   }
 
 }
