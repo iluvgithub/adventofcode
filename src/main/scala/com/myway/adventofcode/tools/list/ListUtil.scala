@@ -46,8 +46,7 @@ object ListUtil {
     o.maxBy(_._1)._2.reverse
   }
 
-
-  def subseq[A](as:List[A]):List[List[A]] = as.foldLeft[List[List[A]]](Nil::Nil)(
-    (acc, a) => acc++cpl(a,acc).map({case (a,as)=>as ++ List(a)})
+  def subseq[A](as: List[A]): List[List[A]] = as.foldLeft[List[List[A]]](Nil :: Nil)((acc, a) =>
+    acc ++ cpl(a, acc).map { case (a, as) => as ++ List(a) }
   )
 }
