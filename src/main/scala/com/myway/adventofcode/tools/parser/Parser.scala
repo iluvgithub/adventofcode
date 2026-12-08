@@ -28,7 +28,7 @@ trait Parser[M[_], A] {
 
 object ParserErrorMonad {
 
-  type Error[X] = Either[String, X]
+  type Error[X]       = Either[String, X]
   type ParserError[X] = Parser[Error, X]
 
   def getchar: ParserError[Char] = new ParserError[Char]() {
@@ -54,7 +54,7 @@ object ParserErrorMonad {
     def parse(s: String): Error[A] = p.runParser(s)
 
     def parseOpt(s: String): Option[A] = parse(s) match {
-      case Left(_) => None
+      case Left(_)  => None
       case Right(a) => Some(a)
     }
 
@@ -97,13 +97,14 @@ object ParserErrorMonad {
       } yield s"$s$x"
     )
 
-  def word: ParserError[String] = many(sat(c => 'A'.toInt <= c.toInt && c.toInt <= 'Z'.toInt)).map(_.mkString)
+  def word: ParserError[String] =
+    many(sat(c => 'A'.toInt <= c.toInt && c.toInt <= 'Z'.toInt)).map(_.mkString)
 
   def digit: ParserError[Int] = sat(_.isDigit).map(x => s"$x".toInt)
 
   def digits: ParserError[Long] = {
     val out = for {
-      d <- digit
+      d  <- digit
       ds <- many(digit)
     } yield d :: ds
     out.map[Long](_.foldLeft[Long](0L)((acc, d) => acc * 10L + d))
@@ -144,7 +145,7 @@ object ParserErrorMonad {
         )
 
   def tokenOf[A](c: Char, p: ParserError[A]): ParserError[A] = for {
-    _ <- many(char(c))
+    _   <- many(char(c))
     out <- p
   } yield out
 

@@ -392,6 +392,7 @@ WN is at 17230,14020
 BDVTRK is between PPNKB and MVWG
 VNKVNK is between KNT and DH
 N is -213,-30 from DPNJBN
+N is -213,-30 from DPNJBN
 BGSR is between TQNSRN and GN
 TBT is between CRTK and BJJ
 NTW is between HKHFMF and GSVB

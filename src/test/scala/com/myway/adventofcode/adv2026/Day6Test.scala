@@ -4,14 +4,7 @@ import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
 class Day6Test extends AnyFunSuite with Matchers {
-  val in = List(
-    "7-8",
-    "6-9,8",
-    "1-4,6",
-    "5-7,6,2",
-    "9-2,4",
-    "3-1",
-    "8-3")
+  val in = List("7-8", "6-9,8", "1-4,6", "5-7,6,2", "9-2,4", "3-1", "8-3")
 
   test("parse") {
     Day6.parse("4-3,5") shouldBe List((3, 4), (4, 5))

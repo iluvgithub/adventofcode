@@ -23,14 +23,25 @@ object Day7 {
   }
 
   def solve1(data: List[String]): String = solve(data, "SHOVEL")
-  def solve2(data: List[String]): String = solve(data, "X")
+
   def solve(data: List[String], toFind: String): String = {
 
     val map: Map[String, Location] = parseAll(data).map(x => (x.id, x)).toMap
     val p                          = map(toFind).position(map)
     List(p.x, p.y).mkString(",")
   }
+  def solve2(data: List[String]): String = {
 
+    val toFind = "X"
+
+    val l: List[String] = parseAll(data)
+      .filter(_.isInstanceOf[Between])
+      .map(_.asInstanceOf[Between])
+      .flatMap(x => x.right :: x.left :: Nil)
+    val map: Map[String, Location] = parseAll(data).map(x => (x.id, x)).toMap
+    val p                          = map(toFind).position(map)
+    List(p.x, p.y).mkString(",")
+  }
   trait Location {
     val id: String
     def position(map: Map[String, Location]): Point
@@ -42,13 +53,20 @@ object Day7 {
 
   case class From(override val id: String, x: Int, y: Int, from: String) extends Location {
     override def position(map: Map[String, Location]): Point =
-      map(from).position(map).add(Point(x, y))
+      f(map)(from).position(map).add(Point(x, y))
   }
 
+  def f(map: Map[String, Location]): String => Location = s =>
+    map.get(s) match {
+      case Some(l) => l
+      case None =>
+        println(s"s=$s")
+        Absolute("s", 0, 0)
+    }
   case class Between(override val id: String, left: String, right: String) extends Location {
     override def position(map: Map[String, Location]): Point = {
-      val l = map(left).position(map)
-      val r = map(right).position(map)
+      val l = f(map)(left).position(map)
+      val r = f(map)(right).position(map)
       val p = l.add(r)
       Point(p.x / 2, p.y / 2)
     }
