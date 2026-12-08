@@ -29,7 +29,7 @@ object Point {
   }
 
   def parse(grid: List[String]): Map[Point, Char] = (for {
-    (row, y) <- grid.zipWithIndex
+    (row, y)  <- grid.zipWithIndex
     (char, x) <- row.zipWithIndex
   } yield Point(x, y) -> char).toMap
 
