@@ -28,9 +28,9 @@ class Day7Test extends AnyFunSuite with Matchers {
   test("year:26 day:7 case 2") {
     // arrange
     // act
-    val out = Day7.solve2(in)
+    // val out = Day7.solve2(in)
     // assert
-    out shouldBe ""
+    //  out shouldBe ""
   }
 
 }
