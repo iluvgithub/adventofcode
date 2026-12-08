@@ -14,7 +14,7 @@ object Node {
   import scala.collection.immutable.Queue
 
   def bfsAll[S, A](g: S => (A, List[S]), s: S): LazyList[A] =
-    bfs(g, s, (a:A) => true)
+    bfs(g, s, (a: A) => true)
 
   def bfs[S, A](g: S => (A, List[S]), s: S, p: A => Boolean): LazyList[A] =
     LazyList

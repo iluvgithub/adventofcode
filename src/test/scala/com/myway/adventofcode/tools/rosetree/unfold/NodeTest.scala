@@ -23,7 +23,6 @@ class NodeTest extends AnyFunSuite with Matchers {
     (counted, calls)
   }
 
-
   test("is breadth-first, not depth-first") {
     val tree = Map(1 -> List(2, 3), 2 -> List(4), 3 -> List(5)).withDefaultValue(List.empty[Int])
     // DFS would give 1, 2, 4, 3, 5
@@ -57,7 +56,7 @@ class NodeTest extends AnyFunSuite with Matchers {
   }
 
   test("expands only as many nodes as the consumed prefix needs") {
-    val k = 5
+    val k          = 5
     val (g, calls) = counting(infiniteBinary)
     bfs[Int, Int](g, 1, _ => true).take(k).toList shouldBe (1 to k).toList
     // root + 2 child states per dequeued node, with at most k + 1 dequeues
@@ -66,17 +65,21 @@ class NodeTest extends AnyFunSuite with Matchers {
 
   test("evaluates the predicate lazily, stopping at the first match") {
     val pCalls = new AtomicInteger(0)
-    val lz = bfs[Int, Int](infiniteBinary, 1, n => {
-      pCalls.incrementAndGet(); n % 2 == 0
-    })
+    val lz = bfs[Int, Int](
+      infiniteBinary,
+      1,
+      n => {
+        pCalls.incrementAndGet(); n % 2 == 0
+      }
+    )
     lz.head shouldBe 2
     pCalls.get shouldBe 2 // tested 1 (no) and 2 (yes), nothing more
   }
 
   test("is memoized: traversing the result twice does not call g again") {
     val (g, calls) = counting(infiniteBinary)
-    val lz = bfs[Int, Int](g, 1, _ => true)
-    val first = lz.take(10).toList
+    val lz         = bfs[Int, Int](g, 1, _ => true)
+    val first      = lz.take(10).toList
     val afterFirst = calls.get
     lz.take(10).toList shouldBe first
     calls.get shouldBe afterFirst
@@ -86,12 +89,15 @@ class NodeTest extends AnyFunSuite with Matchers {
 
   test("is stack safe on a very deep tree (degenerate chain)") {
     val n = 1000000
-    bfs[Int, Int](i => (i, if (i < n - 1) List(i + 1) else Nil), 0, _ == n - 1)
-      .toList shouldBe List(n - 1)
+    bfs[Int, Int](
+      i => (i, if (i < n - 1) List(i + 1) else Nil),
+      0,
+      _ == n - 1
+    ).toList shouldBe List(n - 1)
   }
 
   test("is stack safe on a very wide tree (one root, many children)") {
-    val n = 100000
+    val n   = 100000
     val all = bfs[Int, Int](i => (i, if (i == 0) (1 to n).toList else Nil), 0, _ => true)
     all.size shouldBe n + 1
     all.head shouldBe 0
@@ -101,7 +107,7 @@ class NodeTest extends AnyFunSuite with Matchers {
 
   test("unfold calls g only for the root until children are requested") {
     val (g, calls) = counting(infiniteBinary)
-    val root = unfold[Int, Int](g, 1)
+    val root       = unfold[Int, Int](g, 1)
     calls.get shouldBe 1
     root.children().map(_.a) shouldBe List(2, 3)
     calls.get shouldBe 3
@@ -112,4 +118,3 @@ class NodeTest extends AnyFunSuite with Matchers {
     root.children().head.children().head.a shouldBe 2
   }
 }
-
