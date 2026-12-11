@@ -21,7 +21,7 @@ object Day8 {
         }
       }
       .last
-    s.substring(pb.start-1, pb.len + pb.start-1)
+    s.substring(pb.start - 1, pb.len + pb.start - 1)
   }
 
   def solve2(data: List[String]): String = ""
